@@ -1,3 +1,6 @@
+# Brain MRI Pipeline - Copyright (c) 2026 Nazim Badache
+# MIT License - https://github.com/i710M3D/brain-mri-pipeline
+
 """End-to-end evaluation on held-out LGG patients (the only dataset with masks).
 
 Reports:

@@ -1,3 +1,6 @@
+# Brain MRI Pipeline - Copyright (c) 2026 Nazim Badache
+# MIT License - https://github.com/i710M3D/brain-mri-pipeline
+
 """The pipeline models must accept the ORIGINAL projects' weights and give identical outputs.
 
 Instantiates the original classes straight from the original repos' source files.

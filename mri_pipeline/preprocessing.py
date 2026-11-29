@@ -1,3 +1,6 @@
+# Brain MRI Pipeline - Copyright (c) 2026 Nazim Badache
+# MIT License - https://github.com/i710M3D/brain-mri-pipeline
+
 """Shared preprocessing: the single place where the three models' input formats meet.
 
 Each model was trained with its own normalization, so each gets exactly what it saw

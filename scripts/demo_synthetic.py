@@ -1,3 +1,6 @@
+# Brain MRI Pipeline - Copyright (c) 2026 Nazim Badache
+# MIT License - https://github.com/i710M3D/brain-mri-pipeline
+
 """Functional check of the pipeline with TRAINED weights, on synthetic phantoms, on CPU.
 
 Trains small versions of the three architectures (fewer channels) for a few hundred steps

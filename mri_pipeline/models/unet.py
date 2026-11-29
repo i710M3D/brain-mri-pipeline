@@ -1,3 +1,6 @@
+# Brain MRI Pipeline - Copyright (c) 2026 Nazim Badache
+# MIT License - https://github.com/i710M3D/brain-mri-pipeline
+
 """U-Net for brain tumor segmentation on the Kaggle LGG dataset.
 
 Architecture and attribute names match the original Brain-Tumor-Segmentation

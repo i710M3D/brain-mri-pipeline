@@ -1,3 +1,6 @@
+# Brain MRI Pipeline - Copyright (c) 2026 Nazim Badache
+# MIT License - https://github.com/i710M3D/brain-mri-pipeline
+
 """U-Net denoiser trained on IXI-T2 noisy/clean pairs.
 
 Architecture and attribute names are identical to the original

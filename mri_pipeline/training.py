@@ -1,3 +1,6 @@
+# Brain MRI Pipeline - Copyright (c) 2026 Nazim Badache
+# MIT License - https://github.com/i710M3D/brain-mri-pipeline
+
 """Lightning wrappers for retraining the U-Net and the VAE with the fixes applied.
 
 Checkpoints saved from these modules load with `load_weights(..., strip_prefix="model.")`.

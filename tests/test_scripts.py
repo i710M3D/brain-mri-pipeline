@@ -1,3 +1,6 @@
+# Brain MRI Pipeline - Copyright (c) 2026 Nazim Badache
+# MIT License - https://github.com/i710M3D/brain-mri-pipeline
+
 """Smoke tests: training and evaluation scripts run end to end on synthetic LGG-like data."""
 import json
 import subprocess

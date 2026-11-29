@@ -1,3 +1,6 @@
+# Brain MRI Pipeline - Copyright (c) 2026 Nazim Badache
+# MIT License - https://github.com/i710M3D/brain-mri-pipeline
+
 """Synthetic brain-like phantoms in the Kaggle LGG folder layout, for tests and demos only.
 
 These are NOT real MRI: an elliptical "brain" with texture and, optionally, a bright blob

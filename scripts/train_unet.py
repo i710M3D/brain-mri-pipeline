@@ -1,3 +1,6 @@
+# Brain MRI Pipeline - Copyright (c) 2026 Nazim Badache
+# MIT License - https://github.com/i710M3D/brain-mri-pipeline
+
 """Retrain the segmentation U-Net on LGG with the fixes applied.
 
 Fixes vs. the original notebook: seeded patient-level split, named split/batch arguments,

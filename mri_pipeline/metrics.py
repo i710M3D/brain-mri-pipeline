@@ -1,3 +1,6 @@
+# Brain MRI Pipeline - Copyright (c) 2026 Nazim Badache
+# MIT License - https://github.com/i710M3D/brain-mri-pipeline
+
 """Metrics with the fixes from the review: hard-mask Dice, correctly named detection metrics."""
 import numpy as np
 from sklearn.metrics import roc_auc_score, roc_curve

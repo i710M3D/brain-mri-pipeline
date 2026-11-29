@@ -1,3 +1,6 @@
+# Brain MRI Pipeline - Copyright (c) 2026 Nazim Badache
+# MIT License - https://github.com/i710M3D/brain-mri-pipeline
+
 """Convolutional VAE for unsupervised anomaly detection on brain MRI.
 
 Attribute names match the original Brain-Tumor-Detection-VAE project, so
