@@ -1,0 +1,53 @@
+{
+  "note": "synthetic phantoms, small models, CPU: checks the pipeline logic only",
+  "vae_detection": {
+    "threshold": 0.12641975283622742,
+    "accuracy": 0.775,
+    "recall": 0.55,
+    "precision": 1.0,
+    "specificity": 1.0,
+    "confusion_matrix": [
+      [
+        20,
+        0
+      ],
+      [
+        9,
+        11
+      ]
+    ],
+    "auroc": 0.82
+  },
+  "segmentation": [
+    {
+      "sigma": 0.0,
+      "dice_unet_only": 0.9925245298265282,
+      "dice_with_denoiser": 0.9914202959393219
+    },
+    {
+      "sigma": 0.04,
+      "dice_unet_only": 0.9916915287468899,
+      "dice_with_denoiser": 0.9917573323018285
+    },
+    {
+      "sigma": 0.08,
+      "dice_unet_only": 0.48607171765052126,
+      "dice_with_denoiser": 0.5646012087950483
+    },
+    {
+      "sigma": 0.12,
+      "dice_unet_only": 0.4224128588498436,
+      "dice_with_denoiser": 0.45867246551127944
+    },
+    {
+      "sigma": 0.16,
+      "dice_unet_only": 0.31439010366969694,
+      "dice_with_denoiser": 0.40172329942776247
+    }
+  ],
+  "denoising_psnr_at_sigma_0.08": {
+    "noisy": 23.302633547344932,
+    "denoised": 29.593552103457547
+  },
+  "runtime_s": 494
+}

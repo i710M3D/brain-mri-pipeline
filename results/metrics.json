@@ -1,0 +1,68 @@
+{
+  "denoiser_used": false,
+  "n_val_slices": 549,
+  "n_test_slices": 536,
+  "test_patients": [
+    "TCGA_DU_7301_19911112",
+    "TCGA_DU_7302_19911203",
+    "TCGA_CS_5397_20010315",
+    "TCGA_DU_6407_19860514",
+    "TCGA_DU_7299_19910417",
+    "TCGA_DU_7294_19890104",
+    "TCGA_DU_8168_19970503",
+    "TCGA_HT_7694_19950404",
+    "TCGA_DU_A5TP_19970614",
+    "TCGA_DU_A5TY_19970709",
+    "TCGA_DU_5849_19950405",
+    "TCGA_FG_A4MU_20030903",
+    "TCGA_HT_7616_19940813",
+    "TCGA_HT_7879_19981009",
+    "TCGA_CS_6667_20011105",
+    "TCGA_HT_7856_19950831"
+  ],
+  "vae_detection": {
+    "threshold": 0.04262611269950867,
+    "accuracy": 0.3712686567164179,
+    "recall": 0.9635416666666666,
+    "precision": 0.3592233009708738,
+    "specificity": 0.040697674418604654,
+    "confusion_matrix": [
+      [
+        14,
+        330
+      ],
+      [
+        7,
+        185
+      ]
+    ],
+    "auroc": 0.3040364583333333
+  },
+  "segmentation": [
+    {
+      "sigma": 0.0,
+      "dice_unet_only": 0.5523370492748424,
+      "iou_unet_only": 0.5195055613156659
+    },
+    {
+      "sigma": 0.02,
+      "dice_unet_only": 0.5652317038781581,
+      "iou_unet_only": 0.5323099538025
+    },
+    {
+      "sigma": 0.05,
+      "dice_unet_only": 0.6316389381336922,
+      "iou_unet_only": 0.596684614997643
+    },
+    {
+      "sigma": 0.08,
+      "dice_unet_only": 0.60547231326131,
+      "iou_unet_only": 0.5691696380021732
+    },
+    {
+      "sigma": 0.12,
+      "dice_unet_only": 0.4532494970084809,
+      "iou_unet_only": 0.41594921599676143
+    }
+  ]
+}

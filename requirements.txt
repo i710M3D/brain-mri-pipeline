@@ -1,0 +1,10 @@
+torch>=2.1
+pytorch-lightning>=2.1
+numpy
+scikit-learn
+scikit-image
+tifffile
+pillow
+pydicom
+matplotlib
+pytest
