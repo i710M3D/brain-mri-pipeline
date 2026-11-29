@@ -49,7 +49,12 @@ def seg_scores(pipe, items, sigma=0.0, use_denoiser=True, seed=0):
         if sigma > 0:
             img = P.add_gaussian_noise(img, sigma, seed=seed + k)
         gt = P.resize(P.load_slice(mask_path))[..., 0] > 0.5
-        _, pred = pipe.segment(pipe.denoise(img))
+        x = pipe.denoise(img)
+        # Same rule as MRIPipeline.run: in gated mode, slices the VAE calls normal are not segmented.
+        if pipe.config.mode == "gated" and pipe.screen(x)[3] <= pipe.config.vae_threshold:
+            pred = np.zeros_like(gt)
+        else:
+            _, pred = pipe.segment(x)
         d.append(dice(pred, gt))
         j.append(iou(pred, gt))
     pipe.config.use_denoiser = restore
@@ -88,6 +93,9 @@ def main():
     test_s, test_y = score_slices(pipe, test_items)
     thr = best_threshold(val_s, val_y) if len(set(val_y)) == 2 else pipe.config.vae_threshold
     report["vae_detection"] = detection_metrics(test_s, test_y, thr)
+    # Gate the U-Net with the threshold chosen on validation (segmentation and example figures below).
+    pipe.config.vae_threshold = float(thr)
+    report["mode"] = pipe.config.mode
 
     # 2 + 3. Segmentation with / without denoiser, across noise levels
     sigmas = [float(s) for s in args.sigmas.split(",")]

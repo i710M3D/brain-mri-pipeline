@@ -38,11 +38,12 @@
     ],
     "auroc": 0.3040364583333333
   },
+  "mode": "gated",
   "segmentation": [
     {
       "sigma": 0.0,
-      "dice_unet_only": 0.5523370492748424,
-      "iou_unet_only": 0.5195055613156659
+      "dice_unet_only": 0.5527681556934728,
+      "iou_unet_only": 0.5214539461948751
     },
     {
       "sigma": 0.02,

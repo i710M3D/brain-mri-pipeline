@@ -27,8 +27,9 @@ def main():
     ap.add_argument("--vae", required=True)
     ap.add_argument("--unet", required=True)
     ap.add_argument("--out", default="results")
-    ap.add_argument("--mode", choices=["always", "gated"], default="always")
-    ap.add_argument("--vae-threshold", type=float, default=0.068)
+    ap.add_argument("--mode", choices=["gated", "always"], default=PipelineConfig.mode,
+                    help="gated (default): segment only slices the VAE flags")
+    ap.add_argument("--vae-threshold", type=float, default=PipelineConfig.vae_threshold)
     ap.add_argument("--no-denoise", action="store_true")
     ap.add_argument("--device", default="cpu")
     args = ap.parse_args()

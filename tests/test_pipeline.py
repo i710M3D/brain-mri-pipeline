@@ -102,3 +102,7 @@ def test_from_checkpoints_without_denoiser(checkpoints):
     p.config.use_denoiser = True
     with pytest.raises(RuntimeError):
         p.denoise(res.input)
+
+
+def test_gated_is_the_default_mode():
+    assert PipelineConfig().mode == "gated"

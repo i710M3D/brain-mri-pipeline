@@ -7,7 +7,8 @@ and outlines the tumor if there is one.
 flowchart LR
     A[MRI slice] --> B[Denoiser<br/><i>optional</i>]
     B --> C[Anomaly detector<br/>score + error map]
-    B --> D[Tumor segmenter<br/>tumor outline]
+    C -->|abnormal| D[Tumor segmenter<br/>tumor outline]
+    C -->|normal| E[No tumor]
 ```
 
 ## How it works
@@ -18,6 +19,9 @@ Every slice goes through three models:
 2. **Anomaly detector** (VAE): learned what healthy brains look like. It tries to rebuild the slice, and the parts
    it can't rebuild well show up as an anomaly score and an error map.
 3. **Tumor segmenter** (U-Net): draws the tumor outline. Trained on the Kaggle LGG dataset (110 glioma patients).
+   It only runs on slices the anomaly detector flags as abnormal. Slices that look normal are reported as "no tumor".
+
+The pipeline can also segment every slice (`mode="always"`), but it's not used by default.
 
 Each model expects the image in a slightly different format. `preprocessing.py` takes care of that, so you can
 pass in a raw slice.
@@ -31,16 +35,18 @@ Tested on 16 patients from the LGG dataset that the evaluation keeps aside (536 
 
 | What was measured | Result |
 |---|---|
-| Tumor outline accuracy on tumor slices (Dice) | **0.84** |
-| Tumor-free slices where the segmenter wrongly marks a tumor | 61% |
+| Tumor slices sent on to the segmenter | 185 of 192 (96%) |
+| Tumor outline accuracy on tumor slices (Dice) | **0.81** |
+| Tumor-free slices where a tumor is wrongly marked | 59% |
 | Anomaly detector: telling tumor from tumor-free slices (AUROC) | 0.30 (not working yet) |
 
 **In short:** the segmenter outlines tumors well, but it also marks tumors on many healthy slices. The anomaly
 detector doesn't work on this dataset yet. It reacts to slices from the top and bottom of the head, which look
-unusual, rather than to tumors. Retraining both models on LGG (see below) should fix this. Some of these test
-patients may have been seen during training, so the 0.84 may be a little optimistic.
+unusual, rather than to tumors, so right now it flags almost every slice and the gate filters out very little.
+Retraining both models on LGG (see below) should fix this. Some of these test patients may have been seen during
+training, so the 0.81 may be a little optimistic.
 
-**A tumor slice:** the segmenter's outline (red) matches the real tumor (blue), but the anomaly detector calls it normal.
+**A tumor slice:** the anomaly detector flags it, and the segmenter's outline (red) matches the real tumor (blue).
 ![Pipeline on an LGG tumor slice](results/example_tumor.png)
 
 **A tumor-free slice** near the bottom of the head: the anomaly detector flags it, and the segmenter marks false tumors on the cheeks.
@@ -71,6 +77,9 @@ pipe = MRIPipeline.from_checkpoints(None, "weights/vae_params.pth", "weights/une
 result = pipe.run("slice.tif")
 print(result.summary())   # anomaly score, abnormal or not, tumor size, ...
 ```
+
+The abnormal/normal cut-off (`vae_threshold=0.043`) was chosen on LGG validation patients for the current
+anomaly detector. If you retrain it, run the evaluation again and use the new threshold it reports.
 
 **Evaluate on the LGG dataset:**
 ```bash

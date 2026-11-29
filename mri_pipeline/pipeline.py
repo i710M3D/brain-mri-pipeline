@@ -25,11 +25,13 @@ class PipelineConfig:
     # Channel the VAE looks at (it is single-channel). 1 = FLAIR for LGG slices.
     vae_channel: int = 1
     # Mean absolute reconstruction error above which a slice is flagged abnormal.
-    # 0.068 is the value from the original notebook; re-pick it on a validation set.
-    vae_threshold: float = 0.068
+    # 0.043 was chosen on LGG validation patients by scripts/evaluate_pipeline.py for the
+    # current VAE weights. Re-pick it after retraining the VAE.
+    vae_threshold: float = 0.043
     seg_threshold: float = 0.5
-    # "always": run the U-Net on every slice. "gated": only on slices the VAE flags.
-    mode: str = "always"
+    # "gated" (default): run the U-Net only on slices the VAE flags as abnormal.
+    # "always": run the U-Net on every slice. Kept available, but not used.
+    mode: str = "gated"
     latent_dim: int = 128
 
 
