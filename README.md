@@ -96,6 +96,15 @@ What this shows:
 - **The test patients may not be unseen.** The original U-Net was trained with a different patient split, which the checkpoint does not record,
   so some of these test patients may have been in its training set. The tumor-slice Dice may be optimistic.
 
+**Tumor slice:** the U-Net mask (red) matches the ground truth (blue), but the VAE scores the slice as normal.
+![Pipeline on an LGG tumor slice](results/example_tumor.png)
+
+**Tumor-free slice** from the bottom of the head: the VAE flags it as abnormal and the U-Net marks false tumors on the cheeks.
+![Pipeline on a tumor-free LGG slice](results/example_healthy.png)
+
+**Mean Dice over all slices vs added noise.** The peak at σ=0.05 comes from fewer false positives, not better segmentation (see above).
+![Segmentation robustness to noise on LGG](results/robustness.png)
+
 **Functional check on synthetic data:** `scripts/demo_synthetic.py` trains small versions of the three models on synthetic
 phantoms (not real MRI) on CPU and runs the same evaluation. It shows that the stages work together. Its numbers say nothing about real MRI performance.
 
@@ -105,9 +114,6 @@ phantoms (not real MRI) on CPU and runs the same evaluation. It shows that the s
 | VAE detection AUROC (threshold chosen on validation) | 0.82 |
 | U-Net Dice, clean / σ=0.16 noise | 0.99 / 0.31 |
 | Denoiser + U-Net Dice at σ=0.16 | 0.40 |
-
-![Pipeline on a noisy synthetic slice](results/synthetic_demo/example_tumor_noisy.png)
-![Robustness to noise](results/synthetic_demo/robustness.png)
 
 ## Usage
 
