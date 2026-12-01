@@ -64,7 +64,3 @@ tests/           tests (run with: pytest -q)
 
 - It works on single 2D slices, not full 3D scans.
 - This is a research project, not a medical tool.
-
-## License
-
-MIT © 2026 Nazim Badache
